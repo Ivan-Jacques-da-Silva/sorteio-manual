@@ -9,13 +9,11 @@ export default function ModalAdicionarNumeros({ pessoa, isOpen, onClose, onAtual
   if (!isOpen || !pessoa) return null
 
   const adicionar = async () => {
-    if (quantidade <= 0) return
     setCarregando(true)
     try {
-      await api.post(`/pessoas/${pessoa.id}/numeros`, { quantidade: Number(quantidade) })
-      onAtualizar && onAtualizar()
-      onClose()
-      setQuantidade(1)
+      await api.post(`/pessoas/${pessoa.id}/numeros`, { quantidade })
+      await onAtualizar?.()
+      fechar()
     } catch (error) {
       console.error('Erro ao adicionar números:', error)
     } finally {
@@ -24,10 +22,8 @@ export default function ModalAdicionarNumeros({ pessoa, isOpen, onClose, onAtual
   }
 
   const fechar = () => {
-    if (!carregando) {
-      onClose()
-      setQuantidade(1)
-    }
+    setQuantidade(1)
+    onClose?.()
   }
 
   return (

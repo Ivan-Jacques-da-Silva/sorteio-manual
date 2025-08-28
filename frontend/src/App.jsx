@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from 'react'
 import FormPessoa from './componentes/FormPessoa.jsx'
 import ListaPessoas from './componentes/ListaPessoas.jsx'
@@ -77,18 +78,6 @@ export default function App() {
         resultados={resultados}
         onComplete={onAnimacaoCompleta}
       />
-    </div>/div>
-
-      <div className="bg-white shadow rounded p-4">
-        <h2 className="text-lg font-semibold mb-3">Últimas Pessoas (10)</h2>
-        <ListaPessoas pessoas={pessoas} onAtualizar={carregarPessoas} />
-      </div>
-
-      <div className="bg-white shadow rounded p-4">
-        <h2 className="text-lg font-semibold mb-3">Sortear</h2>
-        <PainelSorteio onSortear={onSortear} />
-        <ResultadoSorteio sorteio={sorteioAtual} resultados={resultados} />
-      </div>
     </div>
   )
 }
