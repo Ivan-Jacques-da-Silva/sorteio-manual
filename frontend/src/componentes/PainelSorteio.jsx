@@ -8,7 +8,11 @@ export default function PainelSorteio({ onSortear }) {
   const sortear = async () => {
     setCarregando(true)
     try {
-      await onSortear?.({ quantidadeVencedores: Number(quantidadeVencedores)||1, repetivel })
+      await onSortear?.({ 
+        quantidadeVencedores: Number(quantidadeVencedores)||1, 
+        repetivel,
+        comAnimacao: true 
+      })
     } finally {
       setCarregando(false)
     }

@@ -1,13 +1,18 @@
-import React from 'react'
-import { api } from '../servicos/api.js'
+import React, { useState } from 'react'
+import ModalAdicionarNumeros from './ModalAdicionarNumeros.jsx'
 
 export default function ListaPessoas({ pessoas = [], onAtualizar }) {
-  const adicionar = async (id) => {
-    const qtd = Number(prompt('Quantos números adicionar?') || '0')
-    if (qtd > 0) {
-      await api.post(`/pessoas/${id}/numeros`, { quantidade: qtd })
-      onAtualizar && onAtualizar()
-    }
+  const [pessoaSelecionada, setPessoaSelecionada] = useState(null)
+  const [modalAberto, setModalAberto] = useState(false)
+
+  const abrirModal = (pessoa) => {
+    setPessoaSelecionada(pessoa)
+    setModalAberto(true)
+  }
+
+  const fecharModal = () => {
+    setModalAberto(false)
+    setPessoaSelecionada(null)
   }
 
   return (
@@ -28,7 +33,7 @@ export default function ListaPessoas({ pessoas = [], onAtualizar }) {
               <td className="py-2">{p.totalNumeros}</td>
               <td className="py-2">{p.disponiveis}</td>
               <td className="py-2">
-                <button onClick={()=>adicionar(p.id)} className="px-3 py-1 bg-emerald-600 text-white rounded">
+                <button onClick={()=>abrirModal(p)} className="px-3 py-1 bg-emerald-600 text-white rounded hover:bg-emerald-700">
                   Adicionar números
                 </button>
               </td>
@@ -39,6 +44,12 @@ export default function ListaPessoas({ pessoas = [], onAtualizar }) {
           )}
         </tbody>
       </table>
+      <ModalAdicionarNumeros 
+        pessoa={pessoaSelecionada}
+        isOpen={modalAberto}
+        onClose={fecharModal}
+        onAtualizar={onAtualizar}
+      />
     </div>
   )
 }
