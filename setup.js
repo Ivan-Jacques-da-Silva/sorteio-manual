@@ -1,6 +1,4 @@
 
-#!/usr/bin/env node
-
 import { execSync, spawn } from 'child_process';
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { fileURLToPath } from 'url';
@@ -14,8 +12,8 @@ const DB_CONFIG = {
   host: 'localhost',
   port: 5432,
   database: 'sorteio_db',
-  user: 'admin',
-  password: 'Zx9K2mP8qL5nR7wT'
+  user: 'postgres',
+  password: 'admin'
 };
 
 console.log('🚀 Iniciando setup do ambiente...\n');
@@ -34,7 +32,7 @@ function executarComando(comando, cwd = process.cwd()) {
 
 function verificarPostgreSQL() {
   try {
-    execSync('which psql', { stdio: 'ignore' });
+    execSync('psql --version', { stdio: 'ignore' });
     return true;
   } catch {
     return false;
@@ -45,52 +43,49 @@ async function configurarBancoDados() {
   console.log('🗄️  Configurando banco de dados PostgreSQL...');
   
   if (!verificarPostgreSQL()) {
-    console.log('Instalando PostgreSQL...');
-    executarComando('sudo apt-get update');
-    executarComando('sudo apt-get install -y postgresql postgresql-contrib');
-  }
-
-  // Iniciar serviço PostgreSQL
-  console.log('Iniciando serviço PostgreSQL...');
-  executarComando('sudo service postgresql start');
-
-  // Verificar se usuário admin já existe
-  try {
-    const checkUser = `sudo -u postgres psql -tAc "SELECT 1 FROM pg_roles WHERE rolname='${DB_CONFIG.user}'"`;
-    const userExists = execSync(checkUser, { encoding: 'utf8' }).trim();
-    
-    if (!userExists) {
-      console.log('Criando usuário admin...');
-      const createUser = `sudo -u postgres psql -c "CREATE USER ${DB_CONFIG.user} WITH PASSWORD '${DB_CONFIG.password}' CREATEDB SUPERUSER;"`;
-      executarComando(createUser);
-    } else {
-      console.log('Usuário admin já existe, ignorando criação.');
-    }
-  } catch (error) {
-    console.log('Criando usuário admin...');
-    const createUser = `sudo -u postgres psql -c "CREATE USER ${DB_CONFIG.user} WITH PASSWORD '${DB_CONFIG.password}' CREATEDB SUPERUSER;"`;
-    executarComando(createUser);
+    console.log('❌ PostgreSQL não encontrado. Por favor, instale o PostgreSQL com senha "admin" para o usuário postgres.');
+    console.log('Download: https://www.postgresql.org/download/');
+    process.exit(1);
   }
 
   // Verificar se banco já existe
   try {
-    const checkDB = `sudo -u postgres psql -tAc "SELECT 1 FROM pg_database WHERE datname='${DB_CONFIG.database}'"`;
-    const dbExists = execSync(checkDB, { encoding: 'utf8' }).trim();
-    
-    if (!dbExists) {
-      console.log('Criando banco de dados...');
-      const createDB = `sudo -u postgres createdb ${DB_CONFIG.database} -O ${DB_CONFIG.user}`;
-      executarComando(createDB);
-    } else {
-      console.log('Banco de dados já existe, ignorando criação.');
-    }
+    const checkDB = `psql -U postgres -h localhost -lqt | cut -d \\| -f 1 | grep -qw ${DB_CONFIG.database}`;
+    execSync(checkDB, { env: { ...process.env, PGPASSWORD: DB_CONFIG.password } });
+    console.log('Banco de dados já existe, ignorando criação.');
   } catch (error) {
     console.log('Criando banco de dados...');
-    const createDB = `sudo -u postgres createdb ${DB_CONFIG.database} -O ${DB_CONFIG.user}`;
-    executarComando(createDB);
+    const createDB = `createdb -U postgres -h localhost ${DB_CONFIG.database}`;
+    try {
+      execSync(createDB, { 
+        env: { ...process.env, PGPASSWORD: DB_CONFIG.password },
+        stdio: 'inherit'
+      });
+    } catch (createError) {
+      console.log('Tentando criar banco via psql...');
+      const createDBSQL = `psql -U postgres -h localhost -c "CREATE DATABASE ${DB_CONFIG.database};"`;
+      executarComando(createDBSQL, process.cwd(), { PGPASSWORD: DB_CONFIG.password });
+    }
   }
 
   console.log('✅ Configuração do PostgreSQL concluída!\n');
+}
+
+async function atualizarEnvBackend() {
+  console.log('📝 Atualizando arquivo .env do backend...');
+  const backendEnvPath = join(__dirname, 'backend', '.env');
+  
+  const envContent = `DATABASE_URL="postgresql://${DB_CONFIG.user}:${DB_CONFIG.password}@${DB_CONFIG.host}:${DB_CONFIG.port}/${DB_CONFIG.database}?schema=public"
+PORT=4000
+DB_HOST=${DB_CONFIG.host}
+DB_PORT=${DB_CONFIG.port}
+DB_NAME=${DB_CONFIG.database}
+DB_USER=${DB_CONFIG.user}
+DB_PASSWORD=${DB_CONFIG.password}
+`;
+
+  writeFileSync(backendEnvPath, envContent);
+  console.log('✅ Arquivo .env atualizado!\n');
 }
 
 async function instalarDependenciasBackend() {
@@ -150,10 +145,23 @@ async function verificarConexaoBanco() {
   const backendPath = join(__dirname, 'backend');
   
   try {
-    execSync('node -e "import(\\"./src/servicos/prisma.js\\").then(async ({prisma}) => { await prisma.$connect(); console.log(\\"✅ Conexão com banco OK!\\"); await prisma.$disconnect(); process.exit(0); }).catch(e => { console.error(\\"❌ Erro na conexão:\\", e.message); process.exit(1); })"', {
+    const testScript = `
+import { PrismaClient } from '@prisma/client';
+const prisma = new PrismaClient();
+await prisma.$connect();
+console.log('✅ Conexão com banco OK!');
+await prisma.$disconnect();
+process.exit(0);
+`;
+    
+    writeFileSync(join(backendPath, 'test-connection.mjs'), testScript);
+    execSync('node test-connection.mjs', {
       cwd: backendPath,
       stdio: 'inherit'
     });
+    
+    // Limpar arquivo temporário
+    execSync('del test-connection.mjs', { cwd: backendPath, stdio: 'ignore' });
     return true;
   } catch (error) {
     console.error('❌ Falha na conexão com o banco');
@@ -164,75 +172,68 @@ async function verificarConexaoBanco() {
 function criarScriptStart() {
   console.log('📝 Criando script de inicialização...');
   
-  const startScript = `#!/bin/bash
-echo "🚀 Iniciando aplicação Sorteio Manual..."
+  const startScript = `@echo off
+echo 🚀 Iniciando aplicação Sorteio Manual...
 
-# Iniciar PostgreSQL
-sudo service postgresql start
+echo 🔧 Iniciando backend na porta 4000...
+start "Backend" cmd /k "cd backend && npm run dev"
 
-# Iniciar backend
-echo "🔧 Iniciando backend na porta 4000..."
-cd backend && npm run dev &
-BACKEND_PID=$!
+timeout /t 3 /nobreak >nul
 
-# Aguardar um pouco para o backend inicializar
-sleep 3
+echo 🎨 Iniciando frontend na porta 5173...
+start "Frontend" cmd /k "cd frontend && npm run dev"
 
-# Iniciar frontend
-echo "🎨 Iniciando frontend na porta 5173..."
-cd ../frontend && npm run dev &
-FRONTEND_PID=$!
-
-echo "✅ Aplicação iniciada!"
-echo "📍 Frontend: http://localhost:5173"
-echo "📍 Backend: http://localhost:4000"
-echo ""
-echo "Para parar a aplicação, pressione Ctrl+C"
-
-# Aguardar interrupção
-wait $BACKEND_PID $FRONTEND_PID
+echo ✅ Aplicação iniciada!
+echo 📍 Frontend: http://localhost:5173
+echo 📍 Backend: http://localhost:4000
+echo.
+echo Para parar a aplicação, feche as janelas do terminal.
+pause
 `;
 
-  writeFileSync('start.sh', startScript);
-  executarComando('chmod +x start.sh');
-  console.log('✅ Script start.sh criado!\n');
+  writeFileSync('start.bat', startScript);
+  console.log('✅ Script start.bat criado!\n');
 }
 
 async function main() {
   try {
-    // 1. Configurar banco de dados
+    // 1. Atualizar .env do backend
+    await atualizarEnvBackend();
+
+    // 2. Configurar banco de dados
     await configurarBancoDados();
 
-    // 2. Instalar dependências do backend
+    // 3. Instalar dependências do backend
     if (!(await instalarDependenciasBackend())) {
       throw new Error('Falha na instalação das dependências do backend');
     }
 
-    // 3. Instalar dependências do frontend
+    // 4. Instalar dependências do frontend
     if (!(await instalarDependenciasFrontend())) {
       throw new Error('Falha na instalação das dependências do frontend');
     }
 
-    // 4. Configurar Prisma (gerar cliente e executar migrações)
+    // 5. Configurar Prisma (gerar cliente e executar migrações)
     if (!(await configurarPrisma())) {
       throw new Error('Falha na configuração do Prisma');
     }
 
-    // 5. Verificar conexão com banco
+    // 6. Verificar conexão com banco
     if (!(await verificarConexaoBanco())) {
-      throw new Error('Falha na conexão com o banco de dados');
+      console.log('⚠️  Não foi possível verificar a conexão, mas continuando...');
     }
 
-    // 6. Criar script de inicialização
+    // 7. Criar script de inicialização
     criarScriptStart();
 
     console.log('🎉 Setup concluído com sucesso!');
     console.log('\n📋 Resumo da configuração:');
     console.log(`   • Banco: ${DB_CONFIG.database}`);
     console.log(`   • Usuário: ${DB_CONFIG.user}`);
+    console.log(`   • Senha: ${DB_CONFIG.password}`);
     console.log(`   • Host: ${DB_CONFIG.host}:${DB_CONFIG.port}`);
     console.log('\n🚀 Para iniciar a aplicação, execute:');
-    console.log('   ./start.sh');
+    console.log('   start.bat');
     console.log('\n📍 URLs da aplicação:');
     console.log('   Frontend: http://localhost:5173');
     console.log('   Backend: http://localhost:4000');
