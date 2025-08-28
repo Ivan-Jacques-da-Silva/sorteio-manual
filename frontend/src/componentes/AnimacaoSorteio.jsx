@@ -11,7 +11,7 @@ export default function AnimacaoSorteio({ isActive, resultados, onComplete }) {
     setNumeroAtual(0)
 
     let contador = 0
-    const maxContador = 30 + Math.floor(Math.random() * 20)
+    const maxContador = 100 + Math.floor(Math.random() * 50) // 10-15 segundos
 
     const interval = setInterval(() => {
       setNumeroAtual(Math.floor(Math.random() * 10000) + 1)
@@ -23,7 +23,7 @@ export default function AnimacaoSorteio({ isActive, resultados, onComplete }) {
 
         setTimeout(() => {
           onComplete?.()
-        }, 3000)
+        }, 4000) // Mais tempo na tela de resultado
       }
     }, 100)
 

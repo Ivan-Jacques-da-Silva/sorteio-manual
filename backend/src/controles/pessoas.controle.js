@@ -39,10 +39,8 @@ export async function criarPessoa(req, res) {
 
 export async function listarPessoas(req, res) {
   try {
-    const limite = Number(req.query.limite) || 10
     const pessoas = await prisma.pessoa.findMany({
       orderBy: { criadoEm: 'desc' },
-      take: limite,
       include: {
         _count: { select: { numeros: true } },
         numeros: { select: { id: true, status: true } }
