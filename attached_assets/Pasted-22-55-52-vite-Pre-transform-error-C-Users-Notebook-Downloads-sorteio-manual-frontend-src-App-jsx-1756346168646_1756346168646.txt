@@ -1,0 +1,83 @@
+22:55:52 [vite] Pre-transform error: C:\Users\Notebook\Downloads\sorteio-manual\frontend\src\App.jsx: Adjacent JSX elements must be wrapped in an enclosing tag. Did you want a JSX fragment <>...</>? (87:6)
+
+  85 |       </div>
+  86 |
+> 87 |       <div className="bg-white shadow rounded p-4">
+     |       ^
+  88 |         <h2 className="text-lg font-semibold mb-3">Sortear</h2>
+  89 |         <PainelSorteio onSortear={onSortear} />
+  90 |         <ResultadoSorteio sorteio={sorteioAtual} resultados={resultados} />
+22:55:53 [vite] Internal server error: C:\Users\Notebook\Downloads\sorteio-manual\frontend\src\App.jsx: Adjacent JSX elements must be wrapped in an enclosing tag. Did you want a JSX fragment <>...</>? (87:6)
+
+  85 |       </div>
+  86 |
+> 87 |       <div className="bg-white shadow rounded p-4">
+     |       ^
+  88 |         <h2 className="text-lg font-semibold mb-3">Sortear</h2>
+  89 |         <PainelSorteio onSortear={onSortear} />
+  90 |         <ResultadoSorteio sorteio={sorteioAtual} resultados={resultados} />
+  Plugin: vite:react-babel
+  File: C:/Users/Notebook/Downloads/sorteio-manual/frontend/src/App.jsx:87:6
+  85 |        </div>
+  86 |
+  87 |        <div className="bg-white shadow rounded p-4">
+     |        ^
+  88 |          <h2 className="text-lg font-semibold mb-3">Sortear</h2>
+  89 |          <PainelSorteio onSortear={onSortear} />
+      at constructor (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:367:19)
+      at JSXParserMixin.raise (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:6630:19)
+      at JSXParserMixin.jsxParseElementAt (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:4775:18)
+      at JSXParserMixin.jsxParseElement (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:4782:17)
+      at JSXParserMixin.parseExprAtom (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:4792:19)
+      at JSXParserMixin.parseExprSubscripts (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:11081:23)
+      at JSXParserMixin.parseUpdate (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:11066:21)
+      at JSXParserMixin.parseMaybeUnary (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:11046:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:10899:61)
+      at JSXParserMixin.parseExprOpBaseRightExpr (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:10986:34)
+      at JSXParserMixin.parseExprOpRightExpr (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:10981:21)
+      at JSXParserMixin.parseExprOp (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:10947:27)
+      at JSXParserMixin.parseExprOp (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:10953:21)
+      at JSXParserMixin.parseExprOps (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:10908:17)
+      at JSXParserMixin.parseMaybeConditional (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:10881:23)
+      at JSXParserMixin.parseMaybeAssign (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:10831:21)
+      at C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:10800:39
+      at JSXParserMixin.allowInAnd (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:12432:12)
+      at JSXParserMixin.parseMaybeAssignAllowIn (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:10800:17)
+      at JSXParserMixin.parseMaybeAssignAllowInOrVoidPattern (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:12499:17)
+      at JSXParserMixin.parseParenAndDistinguishExpression (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:11679:28)
+      at JSXParserMixin.parseExprAtom (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:11331:23)
+      at JSXParserMixin.parseExprAtom (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:4797:20)
+      at JSXParserMixin.parseExprSubscripts (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:11081:23)
+      at JSXParserMixin.parseUpdate (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:11066:21)
+      at JSXParserMixin.parseMaybeUnary (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:11046:23)
+      at JSXParserMixin.parseMaybeUnaryOrPrivate (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:10899:61)
+      at JSXParserMixin.parseExprOps (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:10904:23)
+      at JSXParserMixin.parseMaybeConditional (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:10881:23)
+      at JSXParserMixin.parseMaybeAssign (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:10831:21)
+      at JSXParserMixin.parseExpressionBase (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:10784:23)
+      at C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:10780:39
+      at JSXParserMixin.allowInAnd (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:12427:16)
+      at JSXParserMixin.parseExpression (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:10780:17)
+      at JSXParserMixin.parseReturnStatement (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:13147:28)
+      at JSXParserMixin.parseStatementContent (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:12803:21)
+      at JSXParserMixin.parseStatementLike (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:12772:17)
+      at JSXParserMixin.parseStatementListItem (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:12752:17)
+      at JSXParserMixin.parseBlockOrModuleBlockBody (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:13321:61)
+      at JSXParserMixin.parseBlockBody (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:13314:10)
+      at JSXParserMixin.parseBlock (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:13302:10)
+      at JSXParserMixin.parseFunctionBody (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:12106:24)
+      at JSXParserMixin.parseFunctionBodyAndFinish (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:12092:10)
+      at C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:13450:12
+      at JSXParserMixin.withSmartMixTopicForbiddingContext (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:12409:14)
+      at JSXParserMixin.parseFunction (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:13449:10)
+      at JSXParserMixin.parseExportDefaultExpression (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:13912:19)
+      at JSXParserMixin.parseExport (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:13833:25)
+      at JSXParserMixin.parseStatementContent (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:12883:27)
+      at JSXParserMixin.parseStatementLike (C:\Users\Notebook\Downloads\sorteio-manual\frontend\node_modules\@babel\parser\lib\index.js:12772:17)
+
+
+
+
+
+
+
