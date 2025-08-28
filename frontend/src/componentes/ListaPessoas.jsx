@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react'
 import ModalAdicionarNumeros from './ModalAdicionarNumeros.jsx'
 
@@ -16,40 +17,41 @@ export default function ListaPessoas({ pessoas = [], onAtualizar }) {
   }
 
   return (
-    <div className="overflow-x-auto">
-      <table className="min-w-full text-sm">
-        <thead>
-          <tr className="text-left border-b">
-            <th className="py-2">Nome</th>
-            <th className="py-2">Total</th>
-            <th className="py-2">Disponíveis</th>
-            <th className="py-2"></th>
-          </tr>
-        </thead>
-        <tbody>
-          {pessoas.map(p => (
-            <tr key={p.id} className="border-b">
-              <td className="py-2">{p.nome}</td>
-              <td className="py-2">{p.totalNumeros}</td>
-              <td className="py-2">{p.disponiveis}</td>
-              <td className="py-2">
-                <button onClick={()=>abrirModal(p)} className="px-3 py-1 bg-emerald-600 text-white rounded hover:bg-emerald-700">
-                  Adicionar números
-                </button>
-              </td>
-            </tr>
-          ))}
-          {pessoas.length === 0 && (
-            <tr><td colSpan="4" className="py-4 text-gray-500">Nenhuma pessoa ainda.</td></tr>
-          )}
-        </tbody>
-      </table>
-      <ModalAdicionarNumeros 
+    <>
+      <div className="space-y-2">
+        {pessoas.length === 0 ? (
+          <p className="text-gray-500 text-center py-4">Nenhuma pessoa cadastrada</p>
+        ) : (
+          pessoas.map((pessoa) => (
+            <div key={pessoa.id} className="flex items-center justify-between p-3 border rounded hover:bg-gray-50">
+              <div>
+                <span className="font-medium">{pessoa.nome}</span>
+                <span className="text-sm text-gray-500 ml-2">
+                  {pessoa.totalNumeros || 0} número{(pessoa.totalNumeros || 0) !== 1 ? 's' : ''}
+                  {pessoa.disponiveis !== undefined && (
+                    <span className="text-green-600 ml-1">
+                      ({pessoa.disponiveis} disponível{pessoa.disponiveis !== 1 ? 'is' : ''})
+                    </span>
+                  )}
+                </span>
+              </div>
+              <button
+                onClick={() => abrirModal(pessoa)}
+                className="px-3 py-1 bg-emerald-600 text-white rounded text-sm hover:bg-emerald-700"
+              >
+                + Números
+              </button>
+            </div>
+          ))
+        )}
+      </div>
+
+      <ModalAdicionarNumeros
         pessoa={pessoaSelecionada}
         isOpen={modalAberto}
         onClose={fecharModal}
         onAtualizar={onAtualizar}
       />
-    </div>
+    </>
   )
 }

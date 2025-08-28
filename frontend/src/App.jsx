@@ -52,25 +52,27 @@ export default function App() {
   useEffect(() => { carregarPessoas() }, [])
 
   return (
-    <div className="max-w-4xl mx-auto p-4 space-y-6">
-      <h1 className="text-2xl font-bold">🎟️ Sorteio Manual</h1>
+    <>
+      <div className="max-w-4xl mx-auto p-4 space-y-6">
+        <h1 className="text-2xl font-bold">🎟️ Sorteio Manual</h1>
 
-      <BarraProgresso />
+        <BarraProgresso />
 
-      <div className="bg-white shadow rounded p-4">
-        <h2 className="text-lg font-semibold mb-3">Cadastrar Pessoa</h2>
-        <FormPessoa onCriouPessoa={onCriouPessoa} />
-      </div>
+        <div className="bg-white shadow rounded p-4">
+          <h2 className="text-lg font-semibold mb-3">Cadastrar Pessoa</h2>
+          <FormPessoa onCriouPessoa={onCriouPessoa} />
+        </div>
 
-      <div className="bg-white shadow rounded p-4">
-        <h2 className="text-lg font-semibold mb-3">Lista de Pessoas</h2>
-        <ListaPessoas pessoas={pessoas} onAtualizar={carregarPessoas} />
-      </div>
+        <div className="bg-white shadow rounded p-4">
+          <h2 className="text-lg font-semibold mb-3">Lista de Pessoas</h2>
+          <ListaPessoas pessoas={pessoas} onAtualizar={carregarPessoas} />
+        </div>
 
-      <div className="bg-white shadow rounded p-4">
-        <h2 className="text-lg font-semibold mb-3">Realizar Sorteio</h2>
-        <PainelSorteio onSortear={onSortear} />
-        <ResultadoSorteio sorteio={sorteioAtual} resultados={resultados} />
+        <div className="bg-white shadow rounded p-4">
+          <h2 className="text-lg font-semibold mb-3">Realizar Sorteio</h2>
+          <PainelSorteio onSortear={onSortear} />
+          <ResultadoSorteio sorteio={sorteioAtual} resultados={resultados} />
+        </div>
       </div>
 
       <AnimacaoSorteio 
@@ -78,6 +80,6 @@ export default function App() {
         resultados={resultados}
         onComplete={onAnimacaoCompleta}
       />
-    </div>
+    </>
   )
 }
