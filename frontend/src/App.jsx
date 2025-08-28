@@ -15,7 +15,7 @@ export default function App() {
   const [animacaoAtiva, setAnimacaoAtiva] = useState(false)
 
   const carregarPessoas = async () => {
-    const r = await api.get('/pessoas?limite=10')
+    const r = await api.get('/pessoas')
     setPessoas(r.data || [])
   }
 
