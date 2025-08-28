@@ -40,14 +40,22 @@ export async function criarPessoa(req, res) {
 export async function listarPessoas(req, res) {
   try {
     const limite = Number(req.query.limite) || 10
-    const pessoas = await prisma.pessoa.findMany({
-      orderBy: { criadoEm: 'desc' },
-      take: limite,
-      include: {
-        _count: { select: { numeros: true } },
-        numeros: { select: { id: true, status: true } }
-      }
-    })
+    const pagina = Number(req.query.pagina) || 1
+    const skip = (pagina - 1) * limite
+
+    const [pessoas, total] = await Promise.all([
+      prisma.pessoa.findMany({
+        orderBy: { criadoEm: 'desc' },
+        take: limite,
+        skip,
+        include: {
+          _count: { select: { numeros: true } },
+          numeros: { select: { id: true, status: true } }
+        }
+      }),
+      prisma.pessoa.count()
+    ])
+
     const resposta = pessoas.map(p => {
       const disponiveis = p.numeros.filter(n => n.status === 'disponivel').length
       return {
@@ -59,7 +67,18 @@ export async function listarPessoas(req, res) {
         disponiveis
       }
     })
-    res.json(resposta)
+
+    const totalPaginas = Math.ceil(total / limite)
+    
+    res.json({
+      dados: resposta,
+      paginacao: {
+        paginaAtual: pagina,
+        totalPaginas,
+        total,
+        limite
+      }
+    })
   } catch (e) {
     console.error(e)
     res.status(500).json({ erro: 'Falha ao listar pessoas' })

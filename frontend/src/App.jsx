@@ -10,13 +10,15 @@ import { api } from './servicos/api.js'
 
 export default function App() {
   const [pessoas, setPessoas] = useState([])
+  const [paginacao, setPaginacao] = useState({})
   const [resultados, setResultados] = useState([])
   const [sorteioAtual, setSorteioAtual] = useState(null)
   const [animacaoAtiva, setAnimacaoAtiva] = useState(false)
 
-  const carregarPessoas = async () => {
-    const r = await api.get('/pessoas?limite=10')
-    setPessoas(r.data || [])
+  const carregarPessoas = async (pagina = 1) => {
+    const r = await api.get(`/pessoas?limite=10&pagina=${pagina}`)
+    setPessoas(r.data?.dados || [])
+    setPaginacao(r.data?.paginacao || {})
   }
 
   const onCriouPessoa = async () => {
@@ -65,7 +67,11 @@ export default function App() {
 
         <div className="bg-white shadow rounded p-4">
           <h2 className="text-lg font-semibold mb-3">Lista de Pessoas</h2>
-          <ListaPessoas pessoas={pessoas} onAtualizar={carregarPessoas} />
+          <ListaPessoas 
+            pessoas={pessoas} 
+            paginacao={paginacao}
+            onAtualizar={carregarPessoas} 
+          />
         </div>
 
         <div className="bg-white shadow rounded p-4">

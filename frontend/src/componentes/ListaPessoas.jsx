@@ -2,7 +2,7 @@
 import React, { useState } from 'react'
 import ModalAdicionarNumeros from './ModalAdicionarNumeros.jsx'
 
-export default function ListaPessoas({ pessoas = [], onAtualizar }) {
+export default function ListaPessoas({ pessoas = [], paginacao = {}, onAtualizar }) {
   const [pessoaSelecionada, setPessoaSelecionada] = useState(null)
   const [modalAberto, setModalAberto] = useState(false)
 
@@ -15,6 +15,12 @@ export default function ListaPessoas({ pessoas = [], onAtualizar }) {
     setModalAberto(false)
     setPessoaSelecionada(null)
   }
+
+  const irParaPagina = (pagina) => {
+    onAtualizar(pagina)
+  }
+
+  const { paginaAtual = 1, totalPaginas = 1, total = 0 } = paginacao
 
   return (
     <>
@@ -45,6 +51,36 @@ export default function ListaPessoas({ pessoas = [], onAtualizar }) {
           ))
         )}
       </div>
+
+      {totalPaginas > 1 && (
+        <div className="flex items-center justify-between mt-4 pt-4 border-t">
+          <div className="text-sm text-gray-500">
+            Total: {total} pessoa{total !== 1 ? 's' : ''}
+          </div>
+          
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => irParaPagina(paginaAtual - 1)}
+              disabled={paginaAtual <= 1}
+              className="px-3 py-1 bg-gray-200 text-gray-700 rounded text-sm hover:bg-gray-300 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Anterior
+            </button>
+            
+            <span className="text-sm text-gray-600">
+              Página {paginaAtual} de {totalPaginas}
+            </span>
+            
+            <button
+              onClick={() => irParaPagina(paginaAtual + 1)}
+              disabled={paginaAtual >= totalPaginas}
+              className="px-3 py-1 bg-gray-200 text-gray-700 rounded text-sm hover:bg-gray-300 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Próxima
+            </button>
+          </div>
+        </div>
+      )}
 
       <ModalAdicionarNumeros
         pessoa={pessoaSelecionada}
